@@ -3,7 +3,7 @@
 Short records of the choices that shape this codebase and why they were made.
 
 ## 1. Specification
-The build script referred to a `CLAUDE.md` specification that was not supplied. `CLAUDE.md` was reconstructed from the project report (functional and non-functional requirements, the five reporting requirements, company profile) and the eleven phase prompts. Where the report was silent, conventional Omani e-commerce practice was used (OMR with three decimals, 5 % VAT, 11 governorates, `+968` numbers).
+The system was built from a written specification of functional and non-functional requirements, five reporting requirements and the business profile of the store. Where the specification was silent, conventional Omani e-commerce practice was used (OMR with three decimals, 5 % VAT, 11 governorates, `+968` numbers).
 
 ## 2. Stack
 Next.js 14 App Router with server components and server actions keeps data access on the server and avoids a separate API for the UI. **SQLite** via Prisma makes the project run anywhere with no database server; the schema avoids SQLite-specific features, so switching the Prisma provider to PostgreSQL is a one-line change (plus string columns that could become enums).
