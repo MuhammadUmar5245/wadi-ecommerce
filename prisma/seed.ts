@@ -78,13 +78,17 @@ async function main() {
   writeImages();
 
   // ── Users ──────────────────────────────────────────────────────────
-  const [adminHash, staffHash, customerHash] = await Promise.all([
+  const [adminHash, managerHash, staffHash, customerHash] = await Promise.all([
     bcrypt.hash("Admin@12345", 10),
+    bcrypt.hash("AlWadi-Demo-2026", 10),
     bcrypt.hash("Staff@12345", 10),
     bcrypt.hash("Customer@12345", 10),
   ]);
   await prisma.user.create({
     data: { name: "Ahmed Al Ghubaiti", email: "admin@wadialghubaitah.test", phone: "+96824000001", passwordHash: adminHash, role: "ADMIN", createdAt: daysAgo(180) },
+  });
+  await prisma.user.create({
+    data: { name: "Al Wadi Manager", email: "manager@alwadi.om", phone: "+96824000003", passwordHash: managerHash, role: "ADMIN", createdAt: daysAgo(175) },
   });
   const staff = await prisma.user.create({
     data: { name: "Rashid Al Saadi", email: "staff@wadialghubaitah.test", phone: "+96824000002", passwordHash: staffHash, role: "STAFF", createdAt: daysAgo(170) },
@@ -452,6 +456,7 @@ async function main() {
   console.log("\nDemo accounts:");
   console.table([
     { role: "ADMIN", email: "admin@wadialghubaitah.test", password: "Admin@12345" },
+    { role: "ADMIN", email: "manager@alwadi.om", password: "AlWadi-Demo-2026" },
     { role: "STAFF", email: "staff@wadialghubaitah.test", password: "Staff@12345" },
     { role: "CUSTOMER", email: "customer@wadialghubaitah.test", password: "Customer@12345" },
   ]);
